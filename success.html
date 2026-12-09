@@ -363,27 +363,51 @@
 <script>
   const PRODUCTS = {
     snapshot: {
-      name: 'Snapshot', price: '£49', meta: 'One-off report · 8 pages',
-      deliveryTime: 'Within 24 hours of your completed brief',
-      heroSub: "Your Snapshot report is in progress. Here's what to expect.",
-      includes: ['Executive summary','3 competitor comparisons with public pricing','5 keyword opportunities','Competitor observations and positioning notes','Action plan for your next decision'],
+      name: 'Pocket Snapshot', price: '£79', meta: 'One-off report · same-day delivery',
+      deliveryTime: 'Same day, once your completed brief arrives',
+      heroSub: "Your Pocket Snapshot is in progress. Here's what to expect.",
+      includes: ['Executive summary with a key finding','3 competitor profiles','Pricing landscape: floor, mid and premium','5 keyword opportunities','Recommended actions and a 30/90-day plan'],
       steps: [
         {title:'Check your email',detail:'A questionnaire link has been sent to the email address you used at checkout. Check your inbox (and spam folder just in case).'},
         {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research focus. The more context you give, the sharper your report.'},
-        {title:'We research and review',detail:'Once your completed brief arrives, your 24-hour delivery window starts. Every report is personally reviewed before it's sent.'},
-        {title:'Receive your PDF',detail:'Your 8-page Snapshot report is emailed directly to you as a PDF, ready to open and act on.'},
+        {title:'We research and review',detail:'Once your completed brief arrives, your same-day delivery starts. Every report is personally reviewed before it is sent.'},
+        {title:'Receive your PDF',detail:'Your Pocket Snapshot report is emailed directly to you as a PDF, with sources throughout.'},
       ],
     },
     deepdive: {
-      name: 'Deep Dive', price: '£79', meta: 'One-off report · 12 pages',
-      deliveryTime: 'Within 12 hours of your completed brief',
-      heroSub: "Your Deep Dive report is in progress. Here's what to expect.",
-      includes: ['Executive summary with wider market context','5 competitor profiles with dated evidence','10 keyword opportunities','Comparable public pricing analysis','Scenario planning with explicit assumptions','Full prioritised action plan'],
+      name: 'Market Intelligence Report', price: '£249', meta: 'One-off report · 24-hour delivery',
+      deliveryTime: 'Within 24 hours of your completed brief',
+      heroSub: "Your Market Intelligence Report is in progress. Here's what to expect.",
+      includes: ['Executive summary and primary finding','5 competitor profiles','Market sizing and 3 revenue scenarios','10 keyword opportunities','Strategic recommendations'],
       steps: [
-        {title:'Check your email',detail:'A questionnaire link has been sent to your checkout email address. Check your inbox (and spam folder just in case).'},
-        {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research priorities. Your brief shapes the depth of the report.'},
-        {title:'We research and review',detail:'Your 12-hour delivery window begins the moment your completed brief arrives. Every report is personally reviewed — no automated output.'},
-        {title:'Receive your PDF',detail:'Your 12-page Deep Dive report arrives by email as a PDF, with sources and dates throughout.'},
+        {title:'Check your email',detail:'A questionnaire link has been sent to the email address you used at checkout. Check your inbox (and spam folder just in case).'},
+        {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research focus. The more context you give, the sharper your report.'},
+        {title:'We research and review',detail:'Once your completed brief arrives, your 24-hour delivery window starts. Every report is personally reviewed before it is sent.'},
+        {title:'Receive your PDF',detail:'Your Market Intelligence Report is emailed directly to you as a PDF, with sources throughout.'},
+      ],
+    },
+    sector: {
+      name: 'Sector Deep Dive', price: '£499', meta: 'One-off report · 48-hour delivery',
+      deliveryTime: 'Within 48 hours of your completed brief',
+      heroSub: "Your Sector Deep Dive is in progress. Here's what to expect.",
+      includes: ['Sector landscape and trend analysis','8 competitor profiles','Market sizing and revenue scenarios','20 keyword opportunities','Regulatory context and strategic recommendations'],
+      steps: [
+        {title:'Check your email',detail:'A questionnaire link has been sent to the email address you used at checkout. Check your inbox (and spam folder just in case).'},
+        {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research focus. The more context you give, the sharper your report.'},
+        {title:'We research and review',detail:'Once your completed brief arrives, your 48-hour delivery window starts. Every report is personally reviewed before it is sent.'},
+        {title:'Receive your PDF',detail:'Your Sector Deep Dive report is emailed directly to you as a PDF, with sources throughout.'},
+      ],
+    },
+    acquisition: {
+      name: 'Acquisition Intelligence Brief', price: '£1,200', meta: 'One-off report · 72-hour delivery',
+      deliveryTime: 'Within 72 hours of your completed brief',
+      heroSub: "Your Acquisition Intelligence Brief is in progress. Here's what to expect.",
+      includes: ['Investment thesis and executive summary','Target company profile from Companies House','Market and competitive landscape, SWOT','Financial benchmarks and indicative valuation range','Risk assessment and due diligence checklist'],
+      steps: [
+        {title:'Check your email',detail:'A questionnaire link has been sent to the email address you used at checkout. Check your inbox (and spam folder just in case).'},
+        {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research focus. The more context you give, the sharper your report.'},
+        {title:'We research and review',detail:'Once your completed brief arrives, your 72-hour delivery window starts. Every report is personally reviewed before it is sent.'},
+        {title:'Receive your PDF',detail:'Your Acquisition Intelligence Brief is emailed directly to you as a PDF, with sources throughout.'},
       ],
     },
     monthly: {
@@ -401,7 +425,7 @@
       ],
     },
   };
-  const aliases = {'deep-dive':'deepdive','deep_dive':'deepdive','monitor':'monthly','monthly-monitor':'monthly'};
+  const aliases = {'deep-dive':'deepdive','deep_dive':'deepdive','market-intelligence':'deepdive','sector-deep-dive':'sector','sector_deep_dive':'sector','acquisition-brief':'acquisition','acquisition_brief':'acquisition','monitor':'monthly','monthly-monitor':'monthly'};
   function getProduct() {
     const p = new URLSearchParams(window.location.search);
     const k = (p.get('product')||'').toLowerCase().trim();
