@@ -1247,7 +1247,7 @@
       <div class="about-col">
         <h2>Why "in your pocket"</h2>
         <p>The name reflects what we wanted to build: something that feels like having an analyst on call, without the overhead of actually employing one. No retainer, no ongoing relationship you have to manage, no jargon-filled meetings.</p>
-        <p>You order what you need, when you need it, and you get a document written to be read and acted on — not filed away. Have a question before ordering? Visit our <a href="javascript:void(0)" onclick="showPage('contact')" style="color:var(--teal-dark);font-weight:500;text-decoration:underline">contact page</a> — we read and respond to every message personally.</p>
+        <p>You order what you need, when you need it, and you get a document written to be read and acted on — not filed away. Have a question before ordering? Visit our <a href="/contact.html" onclick="showPage('contact');return false" style="color:var(--teal-dark);font-weight:500;text-decoration:underline">contact page</a> — we read and respond to every message personally.</p>
       </div>
     </div>
   </div>
@@ -1926,17 +1926,18 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
 .included-cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 
 </style>
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Pocket Analysis site navigation","itemListElement":[{"@type":"SiteNavigationElement","position":1,"name":"Pricing","url":"https://pocketanalysis.com/pricing.html"},{"@type":"SiteNavigationElement","position":2,"name":"Snapshot Report","url":"https://pocketanalysis.com/snapshot.html"},{"@type":"SiteNavigationElement","position":3,"name":"Market Intelligence Report","url":"https://pocketanalysis.com/deep-dive.html"},{"@type":"SiteNavigationElement","position":4,"name":"How it works","url":"https://pocketanalysis.com/how-it-works.html"},{"@type":"SiteNavigationElement","position":5,"name":"Sample reports","url":"https://pocketanalysis.com/sample.html"},{"@type":"SiteNavigationElement","position":6,"name":"About us","url":"https://pocketanalysis.com/about.html"},{"@type":"SiteNavigationElement","position":7,"name":"Contact","url":"https://pocketanalysis.com/contact.html"}]}</script></head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <span class="nav-logo" onclick="goHome()">Pocket Analysis</span>
   <div class="nav-links" id="navLinks">
-    <a href="javascript:void(0)" onclick="showPage('how')">How it works</a>
-    <a href="javascript:void(0)" onclick="showPage('included')">What's included</a>
-    <a href="javascript:void(0)" onclick="showPage('pricing')">Pricing</a>
-    <a href="javascript:void(0)" onclick="showPage('about')">About</a>
-    <a href="javascript:void(0)" onclick="showPage('pricing')" class="nav-cta">Get your report</a>
+    <a href="/how-it-works.html" onclick="showPage('how');return false">How it works</a>
+    <a href="/whats-included.html" onclick="showPage('included');return false">What's included</a>
+    <a href="/pricing.html" onclick="showPage('pricing');return false">Pricing</a>
+    <a href="/sample.html">Samples</a>
+    <a href="/about.html" onclick="showPage('about');return false">About</a>
+    <a href="/pricing.html" onclick="showPage('pricing');return false" class="nav-cta">Get your report</a>
   </div>
   <button class="nav-mobile-toggle" onclick="toggleNav()" aria-label="Toggle menu">
     <span></span><span></span><span></span>
@@ -2304,9 +2305,9 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
 <footer>
   <div class="footer-top">
     <div class="footer-brand"><span class="nav-logo" onclick="goHome()">Pocket Analysis</span><p>Premium market intelligence, competitor analysis and acquisition research for UK businesses. Real data, plain English, fast delivery.</p></div>
-    <div class="footer-col"><h4>Reports</h4><a onclick="showPage('snapshot')">Pocket Snapshot — £79</a><a onclick="showPage('deepdive')">Market Intelligence — £249</a><a onclick="showPage('monthly')">Sector Deep Dive — £499</a><a onclick="showPage('acquisition')">Acquisition Brief — £1,200</a></div>
-    <div class="footer-col"><h4>Resources</h4><a onclick="showPage('guides')">Free guides</a><a onclick="showPage('how')">How it works</a><a onclick="showPage('included')">What's included</a></div>
-    <div class="footer-col"><h4>Company</h4><a onclick="showPage('about')">About</a><a onclick="showPage('contact')">Contact</a><a onclick="showPage('privacy')">Privacy policy</a><a onclick="showPage('terms')">Terms of service</a></div>
+    <div class="footer-col"><h4>Reports</h4><a href="/snapshot.html" onclick="showPage('snapshot');return false">Pocket Snapshot — £79</a><a href="/deep-dive.html" onclick="showPage('deepdive');return false">Market Intelligence — £249</a><a href="/pricing.html" onclick="showPage('monthly');return false">Sector Deep Dive — £499</a><a href="/pricing.html" onclick="showPage('acquisition');return false">Acquisition Brief — £1,200</a></div>
+    <div class="footer-col"><h4>Resources</h4><a onclick="showPage('guides')">Free guides</a><a href="/how-it-works.html" onclick="showPage('how');return false">How it works</a><a href="/whats-included.html" onclick="showPage('included');return false">What's included</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="/about.html" onclick="showPage('about');return false">About</a><a href="/contact.html" onclick="showPage('contact');return false">Contact</a><a href="/privacy.html" onclick="showPage('privacy');return false">Privacy policy</a><a onclick="showPage('terms')">Terms of service</a></div>
   </div>
   <div class="footer-bottom">
     <p class="footer-disclaimer"><strong style="color:rgba(255,255,255,.4)">Disclaimer:</strong> All reports published by Pocket Analysis present publicly available data compiled for informational purposes only. Nothing contained in any report constitutes business, legal, financial, or professional advice of any kind. Pocket Analysis is a data compilation service. All decisions made based on report content are made solely at the reader's own risk. Pocket Analysis accepts no liability for actions taken or not taken based on any report content.</p>
