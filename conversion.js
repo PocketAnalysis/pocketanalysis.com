@@ -56,6 +56,14 @@
       }
       if(link.hasAttribute('download')||url.protocol==='data:')window.paTrack('campaign_sample_download');
     });
+    // Aggregate navigation signals (consented analytics only): which buttons and sections people use.
+    document.addEventListener('click',event=>{
+      const el=event.target.closest('a,button');if(!el)return;
+      const label=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
+      if(label&&(el.matches('.btn-primary,.btn-ghost,.price-btn,.nav-cta,.choose-card,.sc-buy,.sc-ex,.hero-product-card')||el.closest('.hero-product-card,#paStickyCta')))window.paTrack('cta_click',{cta_label:label});
+    });
+    if(typeof window.showPage==='function'){const orig=window.showPage;window.showPage=function(id){try{window.paTrack('view_section',{section:String(id).slice(0,20)});}catch{}return orig.apply(this,arguments);};}
+    if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);window.paTrack('section_seen',{section:e.target.id});}}),{threshold:.35});['samples','choose','faq','scope'].forEach(id=>{const n=document.getElementById(id);if(n)io.observe(n);});}
     const form=document.getElementById('researchUpdates');
     if(form)form.addEventListener('submit',async event=>{
       event.preventDefault();if(!form.reportValidity())return;
