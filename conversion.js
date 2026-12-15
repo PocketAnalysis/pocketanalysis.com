@@ -20,6 +20,7 @@
     const script=document.createElement('script'); script.async=true;
     script.src='https://www.googletagmanager.com/gtag/js?id=G-X681KVY1SX'; document.head.append(script);
     window.paTrack('journey_visit');
+    if(!window.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script','zjv95z3ht2');}
   }
   window.paTrack = (event,extra={}) => {
     if (!allowed) return;
