@@ -337,10 +337,6 @@
     </div>
   </div>
 
-  <div id="monthly-note" class="monthly-note" hidden>
-    <strong>Monthly Monitor:</strong> Your first report establishes your baseline. Reports 2–4 follow at 7-day intervals within your billing cycle. Your brief is saved — no questionnaire needed each week.
-  </div>
-
   <p class="section-heading">What happens next</p>
   <div class="steps" id="steps-list"></div>
 
@@ -410,22 +406,8 @@
         {title:'Receive your PDF',detail:'Your Strategic Intelligence Brief is emailed directly to you as a PDF, with sources throughout.'},
       ],
     },
-    monthly: {
-      name: 'Monthly Monitor', price: '£130/mo', meta: 'Ongoing subscription · 4 reports per month',
-      deliveryTime: 'First report within 8 hours · Then weekly for 3 more reports',
-      heroSub: "Your Monthly Monitor subscription is active. Here's what to expect.",
-      showMonthlyNote: true,
-      includes: ['Four 12-page reports per billing month','First report within 8 hours of your completed brief','Reports 2–4 delivered at 7-day intervals','Saved brief — no repeat questionnaire each week','Ongoing change tracking vs previous reports','Dated market evidence throughout'],
-      steps: [
-        {title:'Check your email',detail:'You will receive a short questionnaire at your checkout email within one business day. This is a one-time brief — your answers are saved for future reports.'},
-        {title:'Complete your brief',detail:'Fill in your business details and research focus. This establishes your baseline and shapes every report in your cycle.'},
-        {title:'First report within 8 hours',detail:'Once your completed brief arrives, your first 12-page report is personally researched, reviewed and emailed to you.'},
-        {title:'Weekly reports follow automatically',detail:'Reports 2, 3 and 4 are scheduled at 7-day intervals within your paid billing cycle — no further action needed from you.'},
-        {title:'Ongoing subscription',detail:'Your subscription renews monthly. Cancel any time — reports already paid for are still delivered. hello@pocketanalysis.com for any questions.'},
-      ],
-    },
   };
-  const aliases = {'deep-dive':'deepdive','deep_dive':'deepdive','market-intelligence':'deepdive','sector-deep-dive':'sector','sector_deep_dive':'sector','acquisition-brief':'acquisition','acquisition_brief':'acquisition','monitor':'monthly','monthly-monitor':'monthly'};
+  const aliases = {'deep-dive':'deepdive','deep_dive':'deepdive','market-intelligence':'deepdive','sector-deep-dive':'sector','sector_deep_dive':'sector','acquisition-brief':'acquisition','acquisition_brief':'acquisition','monthly-monitor':'monthly'};
   function getProduct() {
     const p = new URLSearchParams(window.location.search);
     const k = (p.get('product')||'').toLowerCase().trim();
