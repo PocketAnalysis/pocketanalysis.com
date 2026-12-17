@@ -339,6 +339,7 @@
 
   <p class="section-heading">What happens next</p>
   <div class="steps" id="steps-list"></div>
+  <p id="resend-line" style="margin-top:14px;font-size:14px;opacity:.85">Brief email not arrived after a few minutes? <a id="resend-link" href="https://pa-automation-six.vercel.app/start?product=snapshot" rel="noopener">Send my brief link again</a> (it goes to your checkout email only).</p>
 
   <p class="section-heading">What your report includes</p>
   <div class="includes">
@@ -442,5 +443,6 @@
   function renderIncludes(items) {
     document.getElementById('includes-list').innerHTML = items.map(i=>`<li>${i}</li>`).join('');
   }
+  (function(){try{var m={snapshot:'snapshot',deepdive:'marketintel',sector:'deepdive',acquisition:'acquisition'};var k=(new URLSearchParams(location.search).get('product')||'').toLowerCase().trim();var l=document.getElementById('resend-link');if(l&&m[k])l.href='https://pa-automation-six.vercel.app/start?product='+m[k];}catch(e){}})();
   render();
 </script>
