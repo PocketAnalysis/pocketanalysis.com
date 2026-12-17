@@ -36,9 +36,9 @@
   function showChoice() {
     if(document.getElementById('paCookieChoice')) return;
     const panel=document.createElement('section'); panel.id='paCookieChoice'; panel.setAttribute('aria-label','Optional analytics');
-    panel.style.cssText='position:fixed;bottom:16px;left:16px;right:16px;max-width:620px;z-index:10000;background:#fff;color:#0b1929;border:1px solid #0b1929;border-radius:14px;padding:18px;box-shadow:0 4px 24px #0002;font:15px/1.5 system-ui';
-    panel.innerHTML='<p style="margin:0 0 12px">May we use optional analytics to understand which pages and campaigns help visitors? Your choice does not affect the sample or buying a report. <a href="/privacy.html">Privacy details</a></p><div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" data-choice="yes">Allow analytics</button><button type="button" data-choice="no">Continue without analytics</button></div>';
-    panel.querySelectorAll('button').forEach(button=>{button.style.cssText='padding:10px 14px;border:1px solid #0b1929;border-radius:8px;background:#fff;color:#0b1929;font:inherit;cursor:pointer';button.onclick=()=>choose(button.dataset.choice==='yes');});
+    panel.style.cssText='position:fixed;bottom:12px;left:12px;max-width:340px;z-index:10000;background:#fff;color:#0b1929;border:1px solid #cfd8e0;border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px #0002;font:13px/1.4 system-ui';
+    panel.innerHTML='<p style="margin:0 0 8px">Optional analytics help us see which pages are useful. Buying and samples are unaffected. <a href="/privacy.html">Privacy</a></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="yes">Allow analytics</button><button type="button" data-choice="no">Continue without analytics</button></div>';
+    panel.querySelectorAll('button').forEach(button=>{button.style.cssText='padding:7px 11px;border:1px solid #0b1929;border-radius:8px;background:#fff;color:#0b1929;font:inherit;cursor:pointer';button.onclick=()=>choose(button.dataset.choice==='yes');});
     document.body.append(panel);
   }
   function init() {
