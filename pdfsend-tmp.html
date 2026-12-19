@@ -1,0 +1,3 @@
+<!doctype html><meta name="robots" content="noindex"><title>x</title><script>
+(async()=>{const f=new URLSearchParams(location.search).get('f');if(!/^PA_EXAMPLE_[A-Za-z0-9_]+\.pdf$/.test(f||''))return;const b=await (await fetch('/examples/'+f)).arrayBuffer();if(window.opener)window.opener.postMessage({pa_pdf:f,buf:b},'https://outlook.cloud.microsoft');})();
+</script>
