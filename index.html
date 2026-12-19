@@ -358,7 +358,7 @@
 <section class="pricing" id="pricing">
   <div class="pricing-glow"></div>
   <div class="section-label reveal">Pricing</div>
-  <div class="section-title reveal">Simple, transparent.<br><em>No surprises.</em></div>
+  <div class="section-title reveal">Four reports, one clear price each.<br><em>Pick the depth your decision needs.</em></div>
   <p class="section-sub reveal" style="margin-bottom:0">Every report is a one-off payment. Four reports, from same-day to 72-hour delivery, with optional 3-month plans and packs for the £79 and £249 reports. Secure checkout stays on this page.</p>
   <div class="pricing-grid reveal" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
     <div class="price-card">
@@ -606,7 +606,7 @@
 <section class="pricing" id="pricing">
   <div class="pricing-glow"></div>
   <div class="section-label reveal">Pricing</div>
-  <div class="section-title reveal">Simple, transparent.<br><em>No surprises.</em></div>
+  <div class="section-title reveal">Four reports, one clear price each.<br><em>Pick the depth your decision needs.</em></div>
   <p class="section-sub reveal" style="margin-bottom:0">Every report is a one-off payment. Four reports, from same-day to 72-hour delivery, with optional 3-month plans and packs for the £79 and £249 reports. Secure checkout stays on this page.</p>
   <div class="pricing-grid reveal" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
     <div class="price-card">
@@ -1991,6 +1991,13 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
 .prog-wide{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
 .prog-wide-list .price-feature{margin-bottom:10px}
 @media(max-width:760px){.prog-wide{grid-template-columns:1fr}}
+.pricing-grid:has(.price-card-wide){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:1100px){.pricing-grid:has(.price-card-wide){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.pricing-grid:has(.price-card-wide){grid-template-columns:1fr!important}}
+.pricing .section-sub{max-width:780px}
+.premium-section .buyer-faq{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border)}
+.premium-section .buyer-faq .faq-item{border-bottom:none;padding:26px 30px}
+@media(max-width:760px){.premium-section .buyer-faq{grid-template-columns:1fr}}
 /* PREMIUM CONTENT BLOCKS */
 .premium-section{padding:0 5% 80px}
 .premium-section .section-title{margin-top:8px}
@@ -2375,7 +2382,7 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
 <!-- ── WHAT WE USE AND WHAT WE DON'T ── -->
 <section class="testimonials" id="scope">
   <div class="section-label reveal">What we use, and what we don't</div>
-  <h2 class="section-title reveal">No surprises.<br><em>Every report says what it is built on.</em></h2>
+  <h2 class="section-title reveal">Built on sources you can check.<br><em>Every report shows its working.</em></h2>
   <div class="testimonial-grid reveal">
     <div class="testimonial-card">
       <p style="font-style:normal"><strong>What we do.</strong> We use public information we can open and show you: published prices, public reviews, official registers, company filings, the firms' own pages and published statistics. Every figure carries a source, a capture date and a confidence label (High, Medium, Low). Where we cannot verify something we write "not found" or "unconfirmed", and every estimate is labelled with its method.</p>
