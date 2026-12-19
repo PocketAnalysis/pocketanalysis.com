@@ -216,9 +216,9 @@
 <!-- ── WHAT'S INCLUDED: Tier breakdown ── -->
 <div class="included-tier-section">
   <div class="section-label" style="color:var(--teal)">Choose your level</div>
-  <div class="section-title" style="color:white;margin-bottom:12px">Four report tiers.<br><em style="color:var(--teal)">One for every decision.</em></div>
-  <p style="font-size:16px;color:rgba(255,255,255,.5);max-width:600px;margin-bottom:0;font-weight:300;line-height:1.75">From a quick same-day snapshot to a comprehensive strategic intelligence brief — every tier is researched from scratch and built for your specific business.</p>
-  <div class="included-tier-grid">
+  <div class="section-title" style="color:white;margin-bottom:12px">Five ways to buy.<br><em style="color:var(--teal)">One for every decision.</em></div>
+  <p style="font-size:16px;color:rgba(255,255,255,.5);max-width:600px;margin-bottom:0;font-weight:300;line-height:1.75">From a quick same-day snapshot to a six-month programme — every option is researched from scratch and built for your specific business.</p>
+  <div class="included-tier-grid five">
     <div class="itg-card">
       <div class="itg-badge itg-badge--steel">Entry level</div>
       <div class="itg-name">Pocket Snapshot</div>
@@ -270,6 +270,20 @@
         <li>Company facts &amp; filed accounts where public</li>
         <li>Risk register &amp; questions to verify</li>
       </ul>
+    </div>
+    <div class="itg-card itg-card--ink">
+      <div class="itg-badge itg-badge--ink">Flagship</div>
+      <div class="itg-name">Market Intelligence Programme</div>
+      <div class="itg-price">£6,000</div>
+      <div class="itg-delivery">Six months, pay in full or £3,000 &times; 2</div>
+      <ul class="itg-features">
+        <li>Baseline report within 10 working days</li>
+        <li>Monthly updates in months 2 to 6</li>
+        <li>One-hour review call at month 3</li>
+        <li>Up to 10 competitors, up to 30 search themes</li>
+        <li>Final report plus 30-day follow-up</li>
+      </ul>
+      <a class="itg-link" onclick="showPage('programme')">View the Programme &rarr;</a>
     </div>
   </div>
   <div class="included-cta-row">
@@ -2122,6 +2136,23 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
 #page-buy a.payhip-buy-button,.addon-card a.addon-buy{box-sizing:border-box!important;max-width:100%}
 .buy-fact{display:flex;flex-direction:column;justify-content:center;min-height:112px}
 .buy-fact b{font-size:22px;line-height:1.2}.buy-fact span{margin-top:8px}
+
+/* five-option layouts */
+.included-tier-grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.itg-card--ink{border-color:rgba(214,186,120,.4);background:linear-gradient(160deg,rgba(214,186,120,.09),rgba(214,186,120,.02))}
+.itg-card--ink:hover{border-color:rgba(214,186,120,.65)}
+.itg-badge--ink{background:rgba(214,186,120,.16);color:#E6CF9A}
+.itg-card--ink .itg-price{color:#E6CF9A}
+.itg-link{display:inline-block;margin-top:16px;font-size:13px;font-weight:500;color:#E6CF9A;cursor:pointer;text-decoration:none}
+.process-detail.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.chooser-grid.five{grid-template-columns:repeat(6,minmax(0,1fr))}
+.chooser-grid.five .choose-card{grid-column:span 2}
+.chooser-grid.five .choose-card:nth-child(4){grid-column:2 / span 2}
+.chooser-grid.five .choose-card:nth-child(5){grid-column:4 / span 2}
+.choose-card--ink{border-color:rgba(214,186,120,.6)!important;background:linear-gradient(160deg,#fffaf0,#fff)}
+@media(max-width:1180px){.included-tier-grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.process-detail.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.chooser-grid.five{grid-template-columns:1fr 1fr}.chooser-grid.five .choose-card,.chooser-grid.five .choose-card:nth-child(4),.chooser-grid.five .choose-card:nth-child(5){grid-column:auto}}
+@media(max-width:640px){.included-tier-grid.five,.process-detail.five,.chooser-grid.five{grid-template-columns:1fr}}
 /* PREMIUM CONTENT BLOCKS */
 .premium-section{padding:0 5% 80px}
 .premium-section .section-title{margin-top:8px}
@@ -2559,8 +2590,8 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
 <section style="background:var(--off-white);padding:80px 5%">
   <div class="section-label reveal">Choose your report</div>
   <h2 class="section-title reveal">Which report is<br><em>right for you?</em></h2>
-  <p class="section-sub reveal" style="margin-bottom:48px">Four intelligence tiers — from same-day market snapshots to in-depth strategic briefs. Each one fixed-price, no upsells.</p>
-  <div class="process-detail reveal" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <p class="section-sub reveal" style="margin-bottom:48px">Five options, from a same-day snapshot to a six-month programme. Each one fixed-price, no upsells.</p>
+  <div class="process-detail five reveal">
     <div class="process-card" style="cursor:pointer" onclick="showPage('snapshot')">
       <div class="pc-num" style="color:#4A9FC4">Pocket Snapshot — £79</div>
       <h3>Same-day market intelligence</h3>
@@ -2609,6 +2640,18 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
       </ul>
       <div style="margin-top:16px;font-size:13px;font-weight:500;color:#9B1B1B;display:flex;align-items:center;gap:6px">Get Strategic Brief <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
     </div>
+    <div class="process-card" style="cursor:pointer;border-color:rgba(214,186,120,.7);background:rgba(214,186,120,.08)" onclick="showPage('programme')">
+      <div class="pc-num" style="color:#a8862f">Market Intelligence Programme — £6,000</div>
+      <h3>Six months of ongoing intelligence</h3>
+      <p>For organisations with 200 or more employees that need a standing view of their market. A baseline report, monthly updates and a review call with Lukasz.</p>
+      <ul>
+        <li>Baseline report in 10 working days</li>
+        <li>Monthly updates, months 2 to 6</li>
+        <li>One-hour review call at month 3</li>
+        <li>Pay in full or two payments of £3,000</li>
+      </ul>
+      <div style="margin-top:16px;font-size:13px;font-weight:500;color:#a8862f;display:flex;align-items:center;gap:6px">View the Programme <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
   </div>
 </section>
 
@@ -2617,11 +2660,12 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
 <section class="chooser-sec" id="choose">
   <div class="section-label reveal">Not sure which?</div>
   <h2 class="section-title reveal">Start from the decision<br><em>you are facing.</em></h2>
-  <div class="chooser-grid reveal">
+  <div class="chooser-grid five reveal">
     <a class="choose-card" onclick="showPage('snapshot')"><span class="cc-q">Should I change my price, or check what rivals charge?</span><span class="cc-a">Pocket Snapshot · £79 · same day</span></a>
     <a class="choose-card" onclick="showPage('pricing')"><span class="cc-q">Who are my real competitors, and what search terms am I missing?</span><span class="cc-a">Market Intelligence Report · £249 · 24 hours</span></a>
     <a class="choose-card" onclick="showPage('deepdive')"><span class="cc-q">I am entering a new market, area or service line.</span><span class="cc-a">Sector Deep Dive · £499 · 48 hours</span></a>
     <a class="choose-card" onclick="showPage('acquisition')"><span class="cc-q">I need to understand a specific company, supplier or target before I commit.</span><span class="cc-a">Strategic Intelligence Brief · £1,200 · 72 hours</span></a>
+    <a class="choose-card choose-card--ink" onclick="showPage('programme')"><span class="cc-q">We are a larger organisation and need our market watched for six months.</span><span class="cc-a">Market Intelligence Programme · £6,000 · six months</span></a>
   </div>
 </section>
 <section class="faq-sec" id="faq">
@@ -2650,7 +2694,7 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
       <a onclick="showPage('pricing')" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--navy);font-size:14px;font-weight:500;padding:16px 28px;border-radius:50px;border:1.5px solid var(--navy);text-decoration:none;cursor:pointer">
-        See all 4 tiers →
+        See all 5 options →
       </a>
     </div>
     <p style="font-size:12px;color:var(--navy);opacity:.55;margin-top:20px">Secure checkout on this page &nbsp;·&nbsp; Report delivered to your inbox &nbsp;·&nbsp; No subscription required</p>
