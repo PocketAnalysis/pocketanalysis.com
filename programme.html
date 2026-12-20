@@ -1818,7 +1818,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .btn-primary:hover{background:var(--teal-dark);transform:translateY(-1px)}
 .btn-ghost{color:rgba(255,255,255,.7);font-family:var(--font-body);font-size:15px;font-weight:400;padding:15px 24px;border-radius:50px;border:1px solid rgba(255,255,255,.2);cursor:pointer;text-decoration:none;background:transparent;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
 .btn-ghost:hover{border-color:rgba(255,255,255,.5);color:white}
-.hero-stats{display:flex;gap:48px;margin-top:48px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:36px;opacity:0;animation:fadeUp .7s .7s ease forwards;position:relative;z-index:1;max-width:1200px}
+.hero-stats{display:flex;gap:48px;margin-top:48px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:36px;opacity:0;animation:fadeUp .7s .7s ease forwards;position:relative;z-index:1;max-width:var(--wmax,1200px)}
 .stat-num{font-family:var(--font-display);font-size:36px;font-weight:500;color:var(--white);line-height:1;letter-spacing:-1px}
 .stat-num span{color:var(--teal)}
 .stat-label{font-size:13px;color:rgba(255,255,255,.45);margin-top:4px;font-weight:300}
@@ -1937,7 +1937,7 @@ section{padding:96px 5%}
 .product-tag--teal{background:rgba(10,186,181,.15);color:var(--teal);border:1px solid rgba(10,186,181,.3)}
 .product-tag--gold{background:rgba(212,175,55,.15);color:#d4a429;border:1px solid rgba(212,175,55,.3)}
 .product-body{background:var(--navy);padding:0}
-.product-layout{display:grid;grid-template-columns:1fr 340px;gap:48px;padding:64px 5% 96px;max-width:1200px;margin:0 auto}
+.product-layout{display:grid;grid-template-columns:1fr 340px;gap:48px;padding:64px 5% 96px;max-width:var(--wmax,1200px);margin:0 auto}
 .product-main h2{font-family:var(--font-display);font-size:32px;font-weight:400;color:white;margin-bottom:28px;letter-spacing:-.5px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)}
 .product-main p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.75;margin-bottom:16px;font-weight:300}
 .product-features-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
@@ -2296,7 +2296,7 @@ footer{background:var(--navy);padding:64px 5% 40px;color:rgba(255,255,255,.5)}
 .price-btn-crimson:hover{background:linear-gradient(135deg,#9B1B1B,#D44235);box-shadow:0 8px 24px rgba(155,27,27,.35)}
 
 /* ── HERO SPLIT LAYOUT ── */
-.hero-split{max-width:1200px;display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center}
+.hero-split{max-width:var(--wmax,1200px);display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center}
 .hero-col-left{}
 .hero-col-right{opacity:0;animation:fadeUp .8s .6s ease forwards}
 .hero-trust-row{display:flex;flex-direction:column;gap:8px;margin-top:24px}
@@ -3316,7 +3316,7 @@ function openBuy(key){var d=window.BUYDATA[key];if(!d)return;
 #paStickyCta.show{display:flex}#paStickyCta a{padding:10px 20px;border-radius:50px;font-weight:500;text-decoration:none;cursor:pointer}
 #paStickyCta .sc-buy{background:var(--teal);color:var(--navy)}#paStickyCta .sc-ex{border:1px solid rgba(255,255,255,.3);color:#fff}
 @media(max-width:600px){#paStickyCta span{display:none}}
-/* wide-screen centring */@media(min-width:1301px){section,.hero,.article-hero{padding-left:max(5%,calc((100% - 1200px)/2))!important;padding-right:max(5%,calc((100% - 1200px)/2))!important}}
+/* wide-screen centring */@media(min-width:1301px){section,.hero,.article-hero{padding-left:max(5%,calc((100% - var(--wmax,1200px))/2))!important;padding-right:max(5%,calc((100% - var(--wmax,1200px))/2))!important}}@media(min-width:1800px){:root{--wmax:1500px}body{zoom:1.25}}@media(min-width:2600px){:root{--wmax:1700px}body{zoom:1.6}}
 </style>
 <div id="paStickyCta" role="region" aria-label="Order"><span><strong>Pocket Snapshot</strong> · £79 · same day</span><a class="sc-buy" onclick="showPage('snapshot')">See the Snapshot</a><a class="sc-ex" href="/sample.html">Example reports</a></div>
 <script>
