@@ -356,6 +356,20 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
     </div>
   </div>
 
+  <div id="brief-panel" style="margin:22px 0 8px;padding:20px;border:1px solid var(--accent-mid);border-radius:var(--radius);background:var(--accent-light);color:var(--fg)">
+    <p class="section-heading" style="margin-top:0">Start your brief now</p>
+    <p style="margin:0 0 12px;font-size:15px;line-height:1.55">Enter the email you used at checkout and your brief opens on this page. Please fill it in as fully as you can: the more detail you give, the sharper your report. Your delivery time starts as soon as you submit it.</p>
+    <form id="brief-form" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="brief-email" type="email" required autocomplete="email" placeholder="you@company.co.uk" aria-label="Email used at checkout" style="flex:1 1 220px;min-width:0;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font-size:16px">
+      <button id="brief-go" type="submit" style="padding:11px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;cursor:pointer">Open my brief</button>
+    </form>
+    <p id="brief-msg" role="status" style="margin:10px 0 0;font-size:14px;min-height:1.2em"></p>
+    <div id="brief-frame-wrap" hidden style="margin-top:14px">
+      <iframe id="brief-frame" title="Your brief" style="width:100%;height:1500px;border:1px solid var(--border);border-radius:8px;background:#fff" loading="lazy"></iframe>
+      <p style="font-size:13px;margin:8px 0 0"><a id="brief-open-tab" href="#" target="_blank" rel="noopener">Open the brief in a new tab</a> if it does not display here.</p>
+    </div>
+  </div>
+
   <p class="section-heading">What happens next</p>
   <div class="steps" id="steps-list"></div>
   <p id="resend-line" style="margin-top:14px;font-size:14px;opacity:.85">Brief email not arrived after a few minutes? <a id="resend-link" href="https://pa-automation-six.vercel.app/start?product=snapshot" rel="noopener">Send my brief link again</a> (it goes to your checkout email only).</p>
@@ -384,8 +398,8 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
       heroSub: "Your Pocket Snapshot is in progress. Here's what to expect.",
       includes: ['Executive summary with a key finding','3 competitor profiles','Pricing landscape: floor, mid and premium','5 search themes','Recommended actions and a 30/90-day plan'],
       steps: [
-        {title:'Check your email',detail:'You are emailed a short brief form from hello@pocketanalysis.com straight after payment, at the address you used at checkout. Check your junk folder; if it has not arrived, email hello@pocketanalysis.com and we will send it again.'},
-        {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research focus. The more context you give, the sharper your report.'},
+        {title:'Open your brief on this page',detail:'Enter the email you used at checkout in the box above and your short brief opens right here, with no waiting for an email. A copy of your secure link is also emailed from hello@pocketanalysis.com, so check your junk folder if you prefer to start from the email.'},
+        {title:'Complete your brief',detail:'Fill in your business details and research focus. The more detail you give, the sharper your report, so please complete every section, especially your business name, website, location and the decision you are weighing. Your delivery clock starts when you submit it.'},
         {title:'We research and review',detail:'Once your completed brief arrives, your delivery starts (same day if it arrives by 3pm UK time, otherwise the next morning). Every report is personally reviewed before it is sent.'},
         {title:'Receive your PDF',detail:'Your Pocket Snapshot report is emailed directly to you as a PDF, with sources throughout.'},
       ],
@@ -396,8 +410,8 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
       heroSub: "Your Market Intelligence Report is in progress. Here's what to expect.",
       includes: ['Executive summary and primary finding','5 competitor profiles','Local market context from published figures','up to 10 search themes','Strategic recommendations'],
       steps: [
-        {title:'Check your email',detail:'You are emailed a short brief form from hello@pocketanalysis.com straight after payment, at the address you used at checkout. Check your junk folder; if it has not arrived, email hello@pocketanalysis.com and we will send it again.'},
-        {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research focus. The more context you give, the sharper your report.'},
+        {title:'Open your brief on this page',detail:'Enter the email you used at checkout in the box above and your short brief opens right here, with no waiting for an email. A copy of your secure link is also emailed from hello@pocketanalysis.com, so check your junk folder if you prefer to start from the email.'},
+        {title:'Complete your brief',detail:'Fill in your business details and research focus. The more detail you give, the sharper your report, so please complete every section, especially your business name, website, location and the decision you are weighing. Your delivery clock starts when you submit it.'},
         {title:'We research and review',detail:'Once your completed brief arrives, your 24-hour delivery window starts. Every report is personally reviewed before it is sent.'},
         {title:'Receive your PDF',detail:'Your Market Intelligence Report is emailed directly to you as a PDF, with sources throughout.'},
       ],
@@ -408,8 +422,8 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
       heroSub: "Your Sector Deep Dive is in progress. Here's what to expect.",
       includes: ['Sector landscape and trend analysis','up to 8 competitor profiles','Market sizing from published sources, with labelled what-if scenarios','up to 20 search themes','Regulatory context and strategic recommendations'],
       steps: [
-        {title:'Check your email',detail:'You are emailed a short brief form from hello@pocketanalysis.com straight after payment, at the address you used at checkout. Check your junk folder; if it has not arrived, email hello@pocketanalysis.com and we will send it again.'},
-        {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research focus. The more context you give, the sharper your report.'},
+        {title:'Open your brief on this page',detail:'Enter the email you used at checkout in the box above and your short brief opens right here, with no waiting for an email. A copy of your secure link is also emailed from hello@pocketanalysis.com, so check your junk folder if you prefer to start from the email.'},
+        {title:'Complete your brief',detail:'Fill in your business details and research focus. The more detail you give, the sharper your report, so please complete every section, especially your business name, website, location and the decision you are weighing. Your delivery clock starts when you submit it.'},
         {title:'We research and review',detail:'Once your completed brief arrives, your 48-hour delivery window starts. Every report is personally reviewed before it is sent.'},
         {title:'Receive your PDF',detail:'Your Sector Deep Dive report is emailed directly to you as a PDF, with sources throughout.'},
       ],
@@ -420,8 +434,8 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
       heroSub: "Your Strategic Intelligence Brief is in progress. Here's what to expect.",
       includes: ['Decision summary and key-fact register','Target company profile from Companies House','Market and competitive landscape, SWOT','Company facts and filed accounts where public','Risk register and questions to verify'],
       steps: [
-        {title:'Check your email',detail:'You are emailed a short brief form from hello@pocketanalysis.com straight after payment, at the address you used at checkout. Check your junk folder; if it has not arrived, email hello@pocketanalysis.com and we will send it again.'},
-        {title:'Complete your brief',detail:'Open the questionnaire and fill in your business details and research focus. The more context you give, the sharper your report.'},
+        {title:'Open your brief on this page',detail:'Enter the email you used at checkout in the box above and your short brief opens right here, with no waiting for an email. A copy of your secure link is also emailed from hello@pocketanalysis.com, so check your junk folder if you prefer to start from the email.'},
+        {title:'Complete your brief',detail:'Fill in your business details and research focus. The more detail you give, the sharper your report, so please complete every section, especially your business name, website, location and the decision you are weighing. Your delivery clock starts when you submit it.'},
         {title:'We research and review',detail:'Once your completed brief arrives, your 72-hour delivery window starts. Every report is personally reviewed before it is sent.'},
         {title:'Receive your PDF',detail:'Your Strategic Intelligence Brief is emailed directly to you as a PDF, with sources throughout.'},
       ],
@@ -438,7 +452,7 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
     if (!product) {
       document.getElementById('product-card').hidden = true;
       document.getElementById('delivery-time').textContent = 'As stated on your product page';
-      renderSteps([{title:'Check your email',detail:'You are emailed a short brief form straight after payment, at your checkout email address. Check junk, or email hello@pocketanalysis.com if it has not arrived.'},{title:'Complete your brief',detail:'Fill in your business details and research focus.'},{title:'Receive your PDF',detail:'Your report is emailed once research and personal review is complete.'}]);
+      renderSteps([{title:'Open your brief on this page',detail:'Enter your checkout email in the box above and your brief opens here. A copy of the link is also emailed to you.'},{title:'Complete your brief',detail:'Fill in your business details and research focus.'},{title:'Receive your PDF',detail:'Your report is emailed once research and personal review is complete.'}]);
       renderIncludes(['Competitor and market research','Action plan','Personally reviewed PDF report']);
       return;
     }
@@ -464,4 +478,38 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
   }
   (function(){try{var m={snapshot:'snapshot',deepdive:'marketintel',sector:'deepdive',acquisition:'acquisition'};var k=(new URLSearchParams(location.search).get('product')||'').toLowerCase().trim();var l=document.getElementById('resend-link');if(l&&m[k])l.href='https://pa-automation-six.vercel.app/start?product='+m[k];}catch(e){}})();
   render();
+</script>
+
+<script>
+(function(){
+  var API='https://pa-automation-six.vercel.app/api/brief-now';
+  var map={snapshot:'snapshot',deepdive:'marketintel','deep-dive':'marketintel',sector:'deepdive',acquisition:'acquisition'};
+  var key=(new URLSearchParams(location.search).get('product')||'').toLowerCase().trim();
+  var product=map[key];
+  var panel=document.getElementById('brief-panel');
+  if(!panel)return;
+  if(!product){panel.hidden=true;return;}
+  var form=document.getElementById('brief-form'),email=document.getElementById('brief-email'),msg=document.getElementById('brief-msg'),btn=document.getElementById('brief-go');
+  var wrap=document.getElementById('brief-frame-wrap'),frame=document.getElementById('brief-frame'),tab=document.getElementById('brief-open-tab');
+  try{var saved=sessionStorage.getItem('pa_checkout_email');if(saved)email.value=saved;}catch(e){}
+  function say(t){msg.textContent=t;}
+  function ask(tries){
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email.value,product:product})})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d.status==='ready'){
+          try{sessionStorage.setItem('pa_checkout_email',email.value);}catch(e){}
+          frame.src=d.url;tab.href=d.url;wrap.hidden=false;say('Your brief is open below. Please complete every section and submit it to start your delivery clock.');btn.disabled=false;return;
+        }
+        if(d.status==='not_found'&&tries<4){say('Confirming your payment... one moment.');setTimeout(function(){ask(tries+1);},3000);return;}
+        btn.disabled=false;
+        if(d.status==='not_found')say('We could not find a confirmed payment for that email yet. Check it is the address you used at checkout, wait a minute and try again, or use the link we have emailed you.');
+        else if(d.status==='already_submitted')say('We already have your brief for this order. No further action is needed.');
+        else if(d.status==='expired')say('This page link has expired for security. Please use the secure brief link in your confirmation email, or email hello@pocketanalysis.com.');
+        else say('Something went wrong. Please use the secure brief link in your email, or email hello@pocketanalysis.com.');
+      })
+      .catch(function(){btn.disabled=false;say('We could not reach the brief service. Please use the secure link in your email, or email hello@pocketanalysis.com.');});
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();btn.disabled=true;say('Checking your order...');ask(0);});
+})();
 </script>
