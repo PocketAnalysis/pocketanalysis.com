@@ -1777,7 +1777,7 @@ function submitContact(e){
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap"></noscript></noscript>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -2553,15 +2553,12 @@ section[style*="background:var(--teal)"] [style*="color:var(--navy)"],section[st
       <h1>Know your market.<br><em>Outprice your rivals.</em></h1>
       <p class="hero-sub">Most businesses make pricing and growth decisions on gut feeling — while competitors quietly take market share. A Pocket Analysis report gives you premium intelligence on your competitors, pricing, and market positioning. Clear findings. Plain English.</p>
       <div class="hero-actions">
-        <a onclick="showPage('pricing')" class="btn-primary" style="cursor:pointer">See pricing and order
+        <a onclick="showPage('snapshot')" class="btn-primary" style="cursor:pointer">Get your £79 Snapshot
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <button class="btn-ghost" onclick="location.href='/sample.html'">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
-          See example reports
-        </button>
+        
       </div>
-      <p class="first-order-note"><strong>New here?</strong> Start with the <a onclick="showPage('snapshot')">£79 Pocket Snapshot</a>: same-day, three competitors, one clear next step. You can upgrade later.</p>
+      <p class="first-order-note">Same-day, three competitors, one clear next step. <a href="/sample.html">See an example report</a> · other reports from £249 below.</p>
       <div class="hero-trust-row">
         <div class="hero-trust-item"><svg width="14" height="14" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>Same-day delivery (brief in by 3pm UK)</div>
         <div class="hero-trust-item"><svg width="14" height="14" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>No retainer or contract</div>
@@ -2662,7 +2659,7 @@ section[style*="background:var(--teal)"] [style*="color:var(--navy)"],section[st
 
 
 <!-- ── VALUE / ROI SECTION ── -->
-<div id="pa-sector-strip" style="background:#0d1b2e;padding:28px 20px;text-align:center"><p style="color:#e8f1f5;font-weight:600;margin:0 0 14px">See an example for your sector</p><div class="promise-links"><a href="/for-accountants.html">Accountants</a><a href="/for-hospitality.html">Hospitality</a><a href="/for-retail.html">Retail</a><a href="/for-construction.html">Construction</a><a href="/for-estate-agents.html">Estate agents</a><a href="/for-gyms.html">Gyms and leisure</a><a href="/for-legal.html">Legal services</a><a href="/for-recruitment.html">Recruitment</a><a href="/for-cleaning-companies.html">Cleaning companies</a><a href="/for-dental-practices.html">Dental practices</a><a href="/for-hair-and-beauty-salons.html">Hair and beauty</a><a href="/for-wedding-suppliers.html">Wedding suppliers</a><a href="/for-dog-groomers.html">Dog groomers</a></div><p style="margin:16px 0 0"><a href="/partners.html" style="color:#7fe3d9">Accountant or adviser? See how this works for your clients</a></p></div>
+<div id="pa-sector-strip" style="background:#0d1b2e;padding:28px 20px;text-align:center"><p style="color:#e8f1f5;font-weight:600;margin:0 0 14px">See an example for your sector</p><div class="promise-links"><a href="/for-accountants.html">Accountants</a><a href="/for-hospitality.html">Hospitality</a><a href="/for-retail.html">Retail</a><a href="/for-construction.html">Construction</a><a href="/for-estate-agents.html">Estate agents</a><a href="/for-gyms.html">Gyms and leisure</a><a href="/for-conveyancing-solicitors.html">Conveyancing firms</a><a href="/for-legal.html">Legal services</a><a href="/for-recruitment.html">Recruitment</a><a href="/for-cleaning-companies.html">Cleaning companies</a><a href="/for-dental-practices.html">Dental practices</a><a href="/for-hair-and-beauty-salons.html">Hair and beauty</a><a href="/for-wedding-suppliers.html">Wedding suppliers</a><a href="/for-dog-groomers.html">Dog groomers</a></div><p style="margin:16px 0 0"><a href="/partners.html" style="color:#7fe3d9">Accountant or adviser? See how this works for your clients</a></p></div>
 <section style="padding:80px 5%;background:var(--off-white)">
   <div class="section-label reveal">The cost of not knowing</div>
   <h2 class="section-title reveal">One bad pricing decision costs<br><em>more than 20 reports.</em></h2>
@@ -2812,6 +2809,7 @@ section[style*="background:var(--teal)"] [style*="color:var(--navy)"],section[st
       <p style="font-style:normal"><strong>Reviewed by a person.</strong> Every report is checked against a structured quality checklist, then sent to you personally by email.</p>
     </div>
   </div>
+  <p class="reveal" style="text-align:center;margin-top:28px;color:rgba(255,255,255,.55);font-size:14px">Customer reviews: coming soon. We will only ever publish genuine ones.</p>
 </section>
 
 <!-- ── WHAT WE USE AND WHAT WE DON'T ── -->
@@ -2850,7 +2848,7 @@ section[style*="background:var(--teal)"] [style*="color:var(--navy)"],section[st
 
 <!-- ── SAMPLE REPORTS ── -->
 <section class="promise-sec" id="promise"><div class="section-label reveal">Our promise</div><h2 class="section-title reveal">What you can rely on<br><em>before you pay.</em></h2><div class="promise-grid reveal"><div><b>Fixed price, VAT included</b><p>The price you see is the price you pay. No hidden extras and no upsell after payment.</p></div><div><b>Every row sourced and dated</b><p>Your data spreadsheet shows where each fact came from and when it was checked.</p></div><div><b>Personally reviewed</b><p>Every report is reviewed before it is emailed to you, inside your delivery window.</p></div><div><b>Errors corrected free</b><p>Tell us within 7 days of delivery and we correct any error at no charge.</p></div><div><b>Public sources only</b><p>No valuation, investment, legal or tax advice. We say plainly what could not be found.</p></div><div><b>Follow-up included</b><p>Questions by email after delivery: 7 to 30 days depending on the report.</p></div></div>
-<h3 class="promise-h reveal">Reports for your sector</h3><div class="promise-links reveal"><a href="/for-accountants.html">Accountants</a><a href="/for-hospitality.html">Hospitality</a><a href="/for-retail.html">Retail</a><a href="/for-construction.html">Construction</a><a href="/for-estate-agents.html">Estate agents</a><a href="/for-gyms.html">Gyms and leisure</a><a href="/for-legal.html">Legal services</a><a href="/for-recruitment.html">Recruitment</a><a href="/for-cleaning-companies.html">Cleaning companies</a><a href="/for-dental-practices.html">Dental practices</a><a href="/for-hair-and-beauty-salons.html">Hair and beauty</a><a href="/for-wedding-suppliers.html">Wedding suppliers</a><a href="/for-dog-groomers.html">Dog groomers</a><a href="/competitor-analysis.html">Competitor analysis</a><a href="/market-research-cost.html">Market research cost</a></div>
+<h3 class="promise-h reveal">Reports for your sector</h3><div class="promise-links reveal"><a href="/for-accountants.html">Accountants</a><a href="/for-hospitality.html">Hospitality</a><a href="/for-retail.html">Retail</a><a href="/for-construction.html">Construction</a><a href="/for-estate-agents.html">Estate agents</a><a href="/for-gyms.html">Gyms and leisure</a><a href="/for-conveyancing-solicitors.html">Conveyancing firms</a><a href="/for-legal.html">Legal services</a><a href="/for-recruitment.html">Recruitment</a><a href="/for-cleaning-companies.html">Cleaning companies</a><a href="/for-dental-practices.html">Dental practices</a><a href="/for-hair-and-beauty-salons.html">Hair and beauty</a><a href="/for-wedding-suppliers.html">Wedding suppliers</a><a href="/for-dog-groomers.html">Dog groomers</a><a href="/competitor-analysis.html">Competitor analysis</a><a href="/market-research-cost.html">Market research cost</a></div>
 <h3 class="promise-h reveal">Is it right for you?</h3><div class="promise-grid two reveal"><div><b>It suits you if</b><p>You are weighing a pricing change, a launch, a new location, an acquisition or a partnership and want evidence on competitors and your local market, fast.</p></div><div><b>It is not for you if</b><p>You need a valuation, financial or legal advice, or private company data. We use public sources only and will tell you if a question cannot be answered from them.</p></div></div></section><section class="faq-sec" id="faq">
   <div class="section-label reveal">Before you buy</div>
   <h2 class="section-title reveal">Questions buyers<br><em>usually ask first.</em></h2>
