@@ -87,3 +87,10 @@ section{padding-left:5%;padding-right:5%}
 
 /* Shared £79 panel */
 .cta-strip .cta-note{max-width:640px;color:rgba(255,255,255,.7);font-size:16px;line-height:1.6}
+
+/* Shared £79 panel: works on pages that have no other cta-strip styling */
+#pa-start-79{display:flex!important;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:min(1100px,90%)!important;margin:64px auto!important}
+#pa-start-79 p{margin:0!important;text-align:center}
+#pa-start-79 .cta-note{text-align:center;display:block}
+#pa-start-79 .price-btn{display:inline-flex!important;align-items:center;justify-content:center;height:52px;padding:0 40px!important;border-radius:50px;background:linear-gradient(135deg,#14d3cd,#0ABAB5 55%,#08a09c)!important;color:#06222a!important;font-weight:600;font-size:15px;text-decoration:none!important;box-shadow:0 10px 28px rgba(10,186,181,.25)}
+.cta-strip{display:flex}
