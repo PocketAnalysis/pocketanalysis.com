@@ -41,3 +41,8 @@ section{padding-left:5%;padding-right:5%}
  #pa-sector-strip{padding:40px 5%!important}
  .section-sub{font-size:16px}
 }
+
+/* Intro lines and sub-headings that sat to the left */
+.samples-sub,.section-title+p,.section-title+.section-sub{text-align:center!important;margin-left:auto!important;margin-right:auto!important;max-width:820px!important}
+.promise-h{text-align:center}
+#samples .samples-sub{max-width:820px!important}
