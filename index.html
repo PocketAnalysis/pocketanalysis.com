@@ -3297,6 +3297,24 @@ function openBuy(key){var d=window.BUYDATA[key];if(!d)return;
 @media(max-width:600px){#paStickyCta span{display:none}}
 /* wide-screen centring */@media(min-width:1301px){section,.hero,.article-hero{padding-left:max(5%,calc((100% - var(--wmax,1200px))/2))!important;padding-right:max(5%,calc((100% - var(--wmax,1200px))/2))!important}}body{zoom:var(--pazoom,1)}
 </style>
+<style id="pa-center">
+/* Centred, premium layout: section headers, hero and closing blocks */
+.section-label,.section-title,.section-sub{text-align:center}
+.section-sub{margin-left:auto;margin-right:auto}
+.section-label{display:block}
+.hero-split{grid-template-columns:1fr;justify-items:center;text-align:center;gap:48px;max-width:var(--wmax,1200px);margin-left:auto;margin-right:auto}
+.hero-inner,.hero-col-left{max-width:860px;margin-left:auto;margin-right:auto}
+.hero-sub{margin-left:auto;margin-right:auto;max-width:620px}
+.hero-actions,.hero-stats{justify-content:center}
+.hero-stats{margin-left:auto;margin-right:auto;text-align:center}
+.hero-trust-row{align-items:center}
+.hero-col-right{width:100%;max-width:640px;margin:0 auto}
+.hero h1{margin-left:auto;margin-right:auto}
+.cta-strip{justify-content:center;text-align:center;flex-direction:column;gap:16px;max-width:var(--wmax,1200px);margin-left:auto;margin-right:auto}
+.cta-strip .price-btn{margin:0 auto}
+@media(min-width:900px){.cta-strip{flex-direction:row;justify-content:space-between;text-align:left}}
+</style>
+
 <div id="paStickyCta" role="region" aria-label="Order"><span><strong>Pocket Snapshot</strong> · £79 · same day</span><a class="sc-buy" onclick="showPage('snapshot')">See the Snapshot</a><a class="sc-ex" href="/sample.html">Example reports</a></div>
 <script>
 (function(){var b=document.getElementById('paStickyCta');if(!b)return;
