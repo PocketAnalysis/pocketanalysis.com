@@ -1,0 +1,43 @@
+/* Pocket Analysis shared layout polish: centred, spacious, premium. Loaded last on every page. */
+:root{--pa-w:1240px}
+
+/* Section headers: centred, with room to breathe */
+.section-label,.section-title,.section-sub{text-align:center}
+.section-label{display:block;letter-spacing:.16em}
+.section-title{max-width:980px;margin-left:auto;margin-right:auto;text-wrap:balance}
+.section-sub{max-width:820px!important;margin-left:auto;margin-right:auto;font-size:18px;line-height:1.7}
+section p[style*="max-width:5"],section p[style*="max-width:6"],section p[style*="max-width: 5"],section p[style*="max-width: 6"]{max-width:820px!important;margin-left:auto;margin-right:auto}
+
+/* Hero: wider copy, no one-word-per-line wrapping */
+.hero h1{max-width:1040px;text-wrap:balance}
+.hero-sub{max-width:760px!important;font-size:clamp(17px,1.6vw,20px)}
+.hero-col-left,.hero-inner{max-width:980px!important}
+.hero-col-right{max-width:780px!important}
+
+/* Proof strip */
+.proof-strip{justify-content:center;text-align:center;gap:20px 40px;padding:22px 5%}
+.proof-items{justify-content:center;gap:14px 36px}
+
+/* "See an example for your sector" strip and every row of pill links */
+#pa-sector-strip{padding:56px 5%!important;background:linear-gradient(180deg,#0d1b2e,#0b1929)!important;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+#pa-sector-strip>p:first-child{font-family:var(--font-display,'Fraunces',serif);font-weight:400!important;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.3px;margin:0 0 26px!important}
+.promise-links{justify-content:center;gap:12px;max-width:1040px;margin-left:auto;margin-right:auto}
+.promise-links a{padding:11px 22px;background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+.promise-links a:hover{border-color:var(--teal,#0ABAB5)}
+
+/* The "see pricing and order" band: a deliberate, centred call-to-action panel */
+.cta-strip{flex-direction:column!important;justify-content:center!important;text-align:center!important;gap:22px!important;width:min(var(--pa-w),90%);max-width:var(--pa-w)!important;margin:72px auto!important;padding:52px 6%!important;border:1px solid rgba(10,186,181,.4)!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 0%,rgba(10,186,181,.2),rgba(10,186,181,0) 65%),linear-gradient(180deg,#10243a,#0b1929)!important;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.cta-strip p{margin:0!important;max-width:760px;color:#fff!important;font-family:var(--font-display,'Fraunces',serif);font-weight:400;font-size:clamp(22px,2.6vw,32px);line-height:1.25;letter-spacing:-.4px;text-wrap:balance}
+.cta-strip .price-btn,.cta-strip a{width:auto!important;min-width:260px;margin:0 auto!important;padding-left:38px!important;padding-right:38px!important;display:inline-flex!important}
+
+/* Cards and grids: even, centred, never squeezed */
+.promise-grid,.gal,.pricing-grid,.price-grid{margin-left:auto;margin-right:auto}
+section{padding-left:5%;padding-right:5%}
+.footer-grid,footer>div{max-width:var(--pa-w);margin-left:auto;margin-right:auto}
+
+@media(max-width:700px){
+ .cta-strip{margin:48px auto!important;padding:38px 22px!important}
+ .cta-strip .price-btn,.cta-strip a{width:100%!important;min-width:0}
+ #pa-sector-strip{padding:40px 5%!important}
+ .section-sub{font-size:16px}
+}
