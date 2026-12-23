@@ -3296,6 +3296,10 @@ function openBuy(key){var d=window.BUYDATA[key];if(!d)return;
 /* wide-screen centring */@media(min-width:1301px){section,.hero,.article-hero{padding-left:max(5%,calc((100% - var(--wmax,1200px))/2))!important;padding-right:max(5%,calc((100% - var(--wmax,1200px))/2))!important}}body{zoom:var(--pazoom,1)}
 </style>
 <style id="pa-center">
+/* mobile tap targets and clipping */
+@media(max-width:900px){.nav-mobile-toggle{min-width:44px;min-height:44px;align-items:center;justify-content:center;padding:10px}.footer-col a,.pa-legal a,.promise-links a{display:inline-flex;align-items:center;min-height:44px}.footer-col{gap:0}.hero-glow,.hero-glow-2{display:none}.hero{overflow:hidden}.hero{padding-top:104px}.btn-primary,.price-btn{min-height:50px}}
+@media(max-width:600px){.hero h1{font-size:clamp(36px,10vw,48px)}.hero-sub{font-size:16px}.hero-actions{justify-content:center}.hero-stats{gap:28px}.section-title{font-size:clamp(28px,8vw,38px)}}
+
 /* Centred, premium layout: section headers, hero and closing blocks */
 .section-label,.section-title,.section-sub{text-align:center}
 .section-sub{margin-left:auto;margin-right:auto}
