@@ -45,7 +45,7 @@
     let choice=null;try{choice=localStorage.getItem('pa-analytics-choice');}catch{}
     if(choice===null) showChoice();
     loadAnalytics();
-    const settings=document.createElement('button');settings.type='button';settings.textContent='Analytics preferences';settings.style.cssText='margin:12px;padding:8px 12px;font:inherit;cursor:pointer';settings.onclick=showChoice;
+    const settings=document.createElement('button');settings.type='button';settings.textContent='Analytics preferences';settings.style.cssText='margin:12px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:#cfe3ea!important;background:transparent;border:1px solid #5f7a8a;border-radius:20px';settings.onclick=showChoice;
     (document.querySelector('footer')||document.body).append(settings);
     // Carry only approved aggregate labels between our pages; never decorate checkout URLs.
     document.addEventListener('click',event=>{
