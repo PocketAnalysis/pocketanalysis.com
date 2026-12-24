@@ -19,6 +19,9 @@
     gtag('config','G-X681KVY1SX',{send_page_view:false,page_location:safeLocation(),page_referrer:'',allow_google_signals:false,allow_ad_personalization_signals:false,...(source==='outreach'?{campaign_source:'outreach',campaign_medium:'email',campaign_name:attribution.sector,campaign_content:attribution.variant}:{})});
     const script=document.createElement('script'); script.async=true;
     script.src='https://www.googletagmanager.com/gtag/js?id=G-X681KVY1SX'; document.head.append(script);
+    // Standard page view, so Google Analytics counts pages again. Only the origin of the referring site is sent.
+    let from='';try{const r=new URL(document.referrer);if(r.origin!==location.origin)from=r.origin+'/';}catch{}
+    gtag('event','page_view',{page_location:safeLocation(),page_title:document.title,page_referrer:from});
     window.paTrack('journey_visit');
     if(!window.clarity){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script','zjv95z3ht2');}
   }
