@@ -318,7 +318,13 @@ a{color:#35D3CD}
 h2{border-color:#0ABAB5!important}
 td,th,hr{border-color:rgba(255,255,255,.12)!important}
 th{background:rgba(255,255,255,.07)!important}
-body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentElement;function f(){var w=window.innerWidth,s=1,m=w>1500?1360:1200;r.style.setProperty('--pazoom',s.toFixed(3));r.style.setProperty('--wmax',m+'px');}f();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(f,120)});})();</script>
+body{zoom:var(--pazoom,1)}
+/* one navy look in both light and dark settings */
+:root,:root:not([data-theme="light"]){--bg:#0B1929;--surface:#13243a;--border:rgba(255,255,255,.14);--fg:#F1F5F9;--fg-muted:rgba(241,245,249,.8);--accent:#35D3CD;--accent-light:#10303d;--accent-mid:#1d6f74;--step-num:#10404a;color-scheme:dark}
+.hero{background:#0f3340!important}.product-price,.delivery-label,.contact-box a,.nav-link a{color:#35D3CD!important}
+#brief-panel{background:#10303d!important}#brief-go{color:#06222a!important}#brief-email{background:#fff!important;color:#0B1929!important}
+.includes li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' stroke='%2335D3CD' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")}
+</style><script>(function(){var r=document.documentElement;function f(){var w=window.innerWidth,s=1,m=w>1500?1360:1200;r.style.setProperty('--pazoom',s.toFixed(3));r.style.setProperty('--wmax',m+'px');}f();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(f,120)});})();</script>
 
 <div class="hero" id="hero">
   <div class="check-circle">
@@ -441,6 +447,22 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
       ],
     },
   };
+  // Plans, packs and the Programme open the all-products brief form on this page.
+  const DIRECT = {};
+  (function(){
+    const email='Use the email you paid with, so we can match the brief to your order.';
+    const add=(key,o)=>{PRODUCTS[key]=o;DIRECT[key]=o.form;};
+    const snap={form:'Pocket Snapshot plan or pack',time:'Same day if your brief arrives by 3pm UK time; later briefs the next morning',each:['3 competitor profiles in each report','Price comparison across your competitive set','What customers say, from public reviews','5 search themes','30/90-day action plan','One-page summary, data spreadsheet and method note','7 days of follow-up questions by email after each report']};
+    const mir={form:'Market Intelligence plan or pack',time:'Within 24 hours of your completed brief',each:['5 competitor profiles in each report','Price evidence, dated and sourced','Review themes: what customers praise and complain about','Up to 10 search themes','Local market context from published figures','One-page summary, data spreadsheet and method note','14 days of follow-up questions by email after each report']};
+    const start={title:'Complete your brief on this page',detail:'The form is open above. '+email};
+    [['snapshot',snap,'Pocket Snapshot','£199',{3:'£219',6:'£399',12:'£749'}],['marketintel',mir,'Market Intelligence Report','£599',{3:'£699',6:'£1,299',12:'£2,399'}]].forEach(([k,t,n,plan,packs])=>{
+      add(k+'-plan',{form:t.form,name:n+', 3-Month Plan',price:plan,meta:'One payment · one report a month for three months',deliveryTime:t.time,heroSub:'Your first report starts with the short brief below.',includes:t.each,steps:[start,{title:'We prepare report 1',detail:'It is personally reviewed and emailed to you as a PDF.'},{title:'Reports 2 and 3',detail:'They are prepared on the same date in months two and three, from a short update to your brief. We email you for it.'},{title:'The plan ends by itself',detail:'There is no automatic renewal and nothing further is charged.'}]});
+      Object.keys(packs).forEach(q=>add(k+'-pack-'+q,{form:t.form,name:n+', Pack of '+q,price:packs[q],meta:'One payment · '+q+' reports to use within 12 months',deliveryTime:t.time,heroSub:'Your first report starts with the short brief below.',includes:t.each,steps:[start,{title:'We prepare your first report',detail:'It is personally reviewed and emailed to you as a PDF.'},{title:'Ask for the next one whenever you like',detail:'Email hello@pocketanalysis.com with the business and decision you want covered. We send a new brief form and keep count of the reports you have left.'}]}));
+    });
+    const prog=(price,name,pay)=>({form:'Market Intelligence Programme',name:name,price:price,meta:'Six months · 200 or more employees',deliveryTime:'Baseline report within 10 working days of your brief',heroSub:'Your baseline report starts with the brief below.',includes:['Baseline report: up to 10 competitors and up to 30 search themes','A full update every month from month 2 to month 6','A one-hour review call with Lukasz at month 3','A final report in month 6 with options for what comes next','A data spreadsheet and method note with every report'],steps:[start,{title:'Month 1: your baseline report',detail:'Delivered within 10 working days of your brief.'},{title:'Months 2 to 6: monthly updates',detail:'Each one is delivered within 5 working days of your monthly date.'},{title:'Month 3: your review call',detail:'We email you to book the hour with Lukasz.'}].concat(pay)});
+    add('programme',prog('£6,000','Market Intelligence Programme',[]));
+    add('programme-1',prog('£3,000','Market Intelligence Programme, payment 1 of 2',[{title:'Payment 2 of 2',detail:'The second £3,000 is due at the start of month three. We email you the link.'}]));
+  })();
   const aliases = {'deep-dive':'deepdive','deep_dive':'deepdive','market-intelligence':'deepdive','sector-deep-dive':'sector','sector_deep_dive':'sector','acquisition-brief':'acquisition','acquisition_brief':'acquisition','monthly-monitor':'monthly'};
   function getProduct() {
     const p = new URLSearchParams(window.location.search);
@@ -488,6 +510,15 @@ body{zoom:var(--pazoom,1)}</style><script>(function(){var r=document.documentEle
   var product=map[key];
   var panel=document.getElementById('brief-panel');
   if(!panel)return;
+  if(!product&&DIRECT[key]){
+    panel.querySelector('.section-heading').textContent='Complete your brief now';
+    panel.querySelectorAll('p')[1].textContent='Please use the email you paid with. The more detail you give, the sharper your report. Your delivery time starts as soon as you submit it.';
+    document.getElementById('brief-form').hidden=true;document.getElementById('brief-form').style.display='none';
+    document.getElementById('resend-line').hidden=true;
+    var u='https://form.jotform.com/263476946199376?tierPurchased='+encodeURIComponent(DIRECT[key]);
+    document.getElementById('brief-frame').src=u;document.getElementById('brief-open-tab').href=u;document.getElementById('brief-frame-wrap').hidden=false;
+    return;
+  }
   if(!product){panel.hidden=true;return;}
   var form=document.getElementById('brief-form'),email=document.getElementById('brief-email'),msg=document.getElementById('brief-msg'),btn=document.getElementById('brief-go');
   var wrap=document.getElementById('brief-frame-wrap'),frame=document.getElementById('brief-frame'),tab=document.getElementById('brief-open-tab');
