@@ -1,6 +1,6 @@
 # Pocket Analysis
 
-> Pocket Analysis (pocketanalysis.com) produces sourced competitor and market intelligence reports from public sources. Every data row shows its source and date. Reports are personally reviewed before delivery. No valuation, investment, legal or tax advice. Prices include VAT.
+> Pocket Analysis (pocketanalysis.com) writes sourced reports for UK businesses from public sources: where the business stands, what competitors charge and what to improve next. Every data row shows its source and date. Reports are personally reviewed before delivery. No valuation, investment, legal or tax advice. The price shown is the total to pay.
 
 ## Reports
 - Pocket Snapshot, £79: same-day competitor overview (3 competitors, price comparison, 5 search themes, 30/90-day plan, 7-day follow-up)
