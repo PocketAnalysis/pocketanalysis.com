@@ -39,22 +39,22 @@
   function showChoice() {
     if(document.getElementById('paCookieChoice')) return;
     const panel=document.createElement('section'); panel.id='paCookieChoice'; panel.setAttribute('aria-label','Optional analytics');
-    panel.style.cssText='position:fixed;bottom:12px;left:12px;max-width:340px;z-index:10000;background:#fff;color:#0b1929;border:1px solid #cfd8e0;border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px #0002;font:13px/1.4 system-ui';
-    panel.innerHTML='<p style="margin:0 0 8px">Optional analytics help us see which pages are useful. Buying and samples are unaffected. <a href="/privacy.html">Privacy</a></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="yes">Allow analytics</button><button type="button" data-choice="no">Continue without analytics</button></div>';
-    panel.querySelectorAll('button').forEach(button=>{button.style.cssText='padding:7px 11px;border:1px solid #0b1929;border-radius:8px;background:#fff;color:#0b1929;font:inherit;cursor:pointer';button.onclick=()=>choose(button.dataset.choice==='yes');});
+    panel.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;max-width:430px;z-index:10000;background:#12263b;color:#F1F5F9;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px #0006;font:14px/1.45 system-ui';
+    panel.innerHTML='<p style="margin:0 0 8px">May we count your visit? It shows us which pages help. <a style="color:#35D3CD" href="/privacy.html">Privacy</a></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="yes">Yes, that’s fine</button><button type="button" data-choice="no">No thanks</button></div>';
+    panel.querySelectorAll('button').forEach(button=>{button.style.cssText='padding:9px 16px;min-height:42px;border:1px solid #5f7a8a;border-radius:20px;background:transparent;color:#F1F5F9;font:inherit;cursor:pointer';button.onclick=()=>choose(button.dataset.choice==='yes');});
     document.body.append(panel);
   }
   function init() {
     let choice=null;try{choice=localStorage.getItem('pa-analytics-choice');}catch{}
     if(choice===null) showChoice();
     loadAnalytics();
-    const settings=document.createElement('button');settings.type='button';settings.textContent='Analytics preferences';settings.style.cssText='margin:12px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:#cfe3ea!important;background:transparent;border:1px solid #5f7a8a;border-radius:20px';settings.onclick=showChoice;
+    const settings=document.createElement('button');settings.type='button';settings.textContent='Visit counting';settings.style.cssText='margin:12px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:#cfe3ea!important;background:transparent;border:1px solid #5f7a8a;border-radius:20px';settings.onclick=showChoice;
     (document.querySelector('footer')||document.body).append(settings);
     // Carry only approved aggregate labels between our pages; never decorate checkout URLs.
     document.addEventListener('click',event=>{
       const link=event.target.closest('a');if(!link)return;
       const url=new URL(link.href,location.href);
-      if(url.hostname==='payhip.com') window.paTrack('campaign_checkout_click',{package:({'/b/N47tJ':'snapshot','/b/YvjeX':'deep-dive','/b/FIXaT':'monthly-monitor'})[url.pathname]||'report'});
+      if(url.hostname==='payhip.com') window.paTrack('campaign_checkout_click',{package:({'/b/N47tJ':'snapshot','/b/YvjeX':'market-intelligence','/b/5xE6n':'sector-deep-dive','/b/mXSQ0':'strategic-brief'})[url.pathname]||'report'});
       if(url.origin===location.origin&&attribution.source==='outreach'&&url.pathname!==location.pathname){
         url.searchParams.set('utm_source','outreach');url.searchParams.set('utm_medium','email');url.searchParams.set('utm_campaign',sector);url.searchParams.set('utm_content',variant);link.href=url.href;
       }

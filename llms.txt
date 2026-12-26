@@ -14,6 +14,15 @@
 - Prepaid packs valid 12 months: Snapshot 3/6/12 = £219/£399/£749; Market Intelligence 3/6/12 = £699/£1,299/£2,399
 
 ## Pages
+- [Pocket Snapshot](https://pocketanalysis.com/snapshot.html)
+- [Market Intelligence Report](https://pocketanalysis.com/market-intelligence.html)
+- [Sector Deep Dive](https://pocketanalysis.com/sector-deep-dive.html)
+- [Strategic Intelligence Brief](https://pocketanalysis.com/strategic-brief.html)
+- [Free guides](https://pocketanalysis.com/guides.html)
+- [How to find out what competitors charge](https://pocketanalysis.com/competitor-pricing.html)
+- [Five local searches to check](https://pocketanalysis.com/local-search-gaps.html)
+- [Competitor analysis guide and template](https://pocketanalysis.com/competitor-analysis.html)
+- [What UK market research costs](https://pocketanalysis.com/market-research-cost.html)
 - [Pricing](https://pocketanalysis.com/pricing.html)
 - [Plans, packs and deals](https://pocketanalysis.com/buy.html)
 - [Example reports](https://pocketanalysis.com/sample.html)
