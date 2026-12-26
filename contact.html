@@ -58,26 +58,28 @@
   <div class="article-body">
     <p>Whether you have a question before ordering, need help with an existing report, or just want to say hello — drop us a message and we'll get back to you within one business day.</p>
 
-    <form id="contactForm" onsubmit="return submitContact(event)" style="margin-top:32px;display:flex;flex-direction:column;gap:16px;max-width:480px">
+    <form id="contactForm" style="margin-top:32px;display:flex;flex-direction:column;gap:16px;max-width:480px">
       <div>
-        <label style="display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">Your name</label>
-        <input type="text" required id="contactName" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:var(--off-white)">
+        <label for="contactName" style="display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">Your name</label>
+        <input type="text" required id="contactName" name="name" maxlength="80" autocomplete="name" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:var(--off-white)">
       </div>
       <div>
-        <label style="display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">Your email</label>
-        <input type="email" required id="contactEmail" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:var(--off-white)">
+        <label for="contactEmail" style="display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">Your email</label>
+        <input type="email" required id="contactEmail" name="email" maxlength="120" autocomplete="email" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:var(--off-white)">
       </div>
       <div>
-        <label style="display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">Message</label>
-        <textarea required id="contactMessage" rows="5" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:var(--off-white);resize:vertical"></textarea>
+        <label for="contactMessage" style="display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px">Message</label>
+        <textarea required id="contactMessage" name="message" maxlength="4000" rows="5" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:var(--off-white);resize:vertical"></textarea>
       </div>
       <button type="submit" class="btn-primary" style="border:none;width:fit-content">
         Send message
         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </button>
+      <p aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave empty<input name="website2" tabindex="-1" autocomplete="off"></label></p>
+      <p id="contactStatus" role="status" style="margin:0;min-height:24px"></p>
     </form>
 
-    <div class="article-callout" style="margin-top:32px"><p>This form opens your email app with a message pre-filled and addressed to <strong>hello@pocketanalysis.com</strong> — just hit send from there. Prefer to email directly? Write to us any time at <strong>hello@pocketanalysis.com</strong>.</p></div>
+    <div class="article-callout" style="margin-top:32px"><p>Your message goes straight to Lukasz, who runs Pocket Analysis. Prefer your own email? Write to <a href="mailto:hello@pocketanalysis.com">hello@pocketanalysis.com</a>.</p></div>
   </div>
 </div>
 </main>
@@ -103,5 +105,5 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script src="/conversion.js?v=29" defer></script>
 <script defer src="/chat.js?v=29"></script>
 <script defer src="/pa-start.js?v=4"></script>
-</body>
+<script>{const f=document.getElementById('contactForm'),s=document.getElementById('contactStatus'),t0=Date.now();f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;s.textContent='Sending…';const d=new FormData(f);d.append('t',Math.round((Date.now()-t0)/1000));try{const r=await fetch('https://zivolvex.com/pa-contact.php',{method:'POST',body:d}),j=await r.json();s.textContent=j.message;if(j.ok)f.reset()}catch{s.textContent='Your message didn’t send. Please email hello@pocketanalysis.com instead.'}b.disabled=false})}</script></body>
 </html>
