@@ -399,50 +399,50 @@ body{zoom:var(--pazoom,1)}
 <script>
   const PRODUCTS = {
     snapshot: {
-      name: 'Pocket Snapshot', price: '£79', meta: 'One-off report · same-day delivery',
-      deliveryTime: 'Same day if your brief arrives by 3pm UK time; later briefs the next morning',
+      name: 'Pocket Snapshot', price: '£79', meta: 'One-off report · delivered within 1 working day',
+      deliveryTime: 'Within 1 working day of your completed brief',
       heroSub: "Your Pocket Snapshot is in progress. Here's what to expect.",
       includes: ['Executive summary with a key finding','3 competitor profiles','Pricing landscape: floor, mid and premium','5 search themes','Recommended actions and a 30/90-day plan'],
       steps: [
         {title:'Open your brief on this page',detail:'Enter the email you used at checkout in the box above and your short brief opens right here, with no waiting for an email. A copy of your secure link is also emailed from hello@pocketanalysis.com, so check your junk folder if you prefer to start from the email.'},
         {title:'Complete your brief',detail:'Fill in your business details and research focus. The more detail you give, the sharper your report, so please complete every section, especially your business name, website, location and the decision you are weighing. Your delivery clock starts when you submit it.'},
-        {title:'We research and review',detail:'Once your completed brief arrives, your delivery starts (same day if it arrives by 3pm UK time, otherwise the next morning). Every report is personally reviewed before it is sent.'},
+        {title:'We research and review',detail:'Once your completed brief arrives, your 1 working day delivery window starts. Every report is personally reviewed before it is sent.'},
         {title:'Receive your PDF',detail:'Your Pocket Snapshot report is emailed directly to you as a PDF, with sources throughout.'},
       ],
     },
     deepdive: {
-      name: 'Market Intelligence Report', price: '£249', meta: 'One-off report · 24-hour delivery',
-      deliveryTime: 'Within 24 hours of your completed brief',
+      name: 'Market Intelligence Report', price: '£249', meta: 'One-off report · delivered within 1 working day',
+      deliveryTime: 'Within 1 working day of your completed brief',
       heroSub: "Your Market Intelligence Report is in progress. Here's what to expect.",
       includes: ['Executive summary and primary finding','5 competitor profiles','Local market context from published figures','up to 10 search themes','Strategic recommendations'],
       steps: [
         {title:'Open your brief on this page',detail:'Enter the email you used at checkout in the box above and your short brief opens right here, with no waiting for an email. A copy of your secure link is also emailed from hello@pocketanalysis.com, so check your junk folder if you prefer to start from the email.'},
         {title:'Complete your brief',detail:'Fill in your business details and research focus. The more detail you give, the sharper your report, so please complete every section, especially your business name, website, location and the decision you are weighing. Your delivery clock starts when you submit it.'},
-        {title:'We research and review',detail:'Once your completed brief arrives, your 24-hour delivery window starts. Every report is personally reviewed before it is sent.'},
+        {title:'We research and review',detail:'Once your completed brief arrives, your 1 working day delivery window starts. Every report is personally reviewed before it is sent.'},
         {title:'Receive your PDF',detail:'Your Market Intelligence Report is emailed directly to you as a PDF, with sources throughout.'},
       ],
     },
     sector: {
-      name: 'Sector Deep Dive', price: '£499', meta: 'One-off report · 48-hour delivery',
-      deliveryTime: 'Within 48 hours of your completed brief',
+      name: 'Sector Deep Dive', price: '£499', meta: 'One-off report · delivered within 2 working days',
+      deliveryTime: 'Within 2 working days of your completed brief',
       heroSub: "Your Sector Deep Dive is in progress. Here's what to expect.",
       includes: ['Sector landscape and trend analysis','up to 8 competitor profiles','Market sizing from published sources, with labelled what-if scenarios','up to 20 search themes','Regulatory context and strategic recommendations'],
       steps: [
         {title:'Open your brief on this page',detail:'Enter the email you used at checkout in the box above and your short brief opens right here, with no waiting for an email. A copy of your secure link is also emailed from hello@pocketanalysis.com, so check your junk folder if you prefer to start from the email.'},
         {title:'Complete your brief',detail:'Fill in your business details and research focus. The more detail you give, the sharper your report, so please complete every section, especially your business name, website, location and the decision you are weighing. Your delivery clock starts when you submit it.'},
-        {title:'We research and review',detail:'Once your completed brief arrives, your 48-hour delivery window starts. Every report is personally reviewed before it is sent.'},
+        {title:'We research and review',detail:'Once your completed brief arrives, your 2 working day delivery window starts. Every report is personally reviewed before it is sent.'},
         {title:'Receive your PDF',detail:'Your Sector Deep Dive report is emailed directly to you as a PDF, with sources throughout.'},
       ],
     },
     acquisition: {
-      name: 'Strategic Intelligence Brief', price: '£1,200', meta: 'One-off report · 72-hour delivery',
-      deliveryTime: 'Within 72 hours of your completed brief',
+      name: 'Strategic Intelligence Brief', price: '£1,200', meta: 'One-off report · delivered within 3 working days',
+      deliveryTime: 'Within 3 working days of your completed brief',
       heroSub: "Your Strategic Intelligence Brief is in progress. Here's what to expect.",
       includes: ['Decision summary and key-fact register','Target company profile from Companies House','Market and competitive landscape, SWOT','Company facts and filed accounts where public','Risk register and questions to verify'],
       steps: [
         {title:'Open your brief on this page',detail:'Enter the email you used at checkout in the box above and your short brief opens right here, with no waiting for an email. A copy of your secure link is also emailed from hello@pocketanalysis.com, so check your junk folder if you prefer to start from the email.'},
         {title:'Complete your brief',detail:'Fill in your business details and research focus. The more detail you give, the sharper your report, so please complete every section, especially your business name, website, location and the decision you are weighing. Your delivery clock starts when you submit it.'},
-        {title:'We research and review',detail:'Once your completed brief arrives, your 72-hour delivery window starts. Every report is personally reviewed before it is sent.'},
+        {title:'We research and review',detail:'Once your completed brief arrives, your 3 working day delivery window starts. Every report is personally reviewed before it is sent.'},
         {title:'Receive your PDF',detail:'Your Strategic Intelligence Brief is emailed directly to you as a PDF, with sources throughout.'},
       ],
     },
@@ -452,8 +452,8 @@ body{zoom:var(--pazoom,1)}
   (function(){
     const email='Use the email you paid with, so we can match the brief to your order.';
     const add=(key,o)=>{PRODUCTS[key]=o;DIRECT[key]=o.form;};
-    const snap={form:'Pocket Snapshot plan or pack',time:'Same day if your brief arrives by 3pm UK time; later briefs the next morning',each:['3 competitor profiles in each report','Price comparison across your competitive set','What customers say, from public reviews','5 search themes','30/90-day action plan','One-page summary, data spreadsheet and method note','7 days of follow-up questions by email after each report']};
-    const mir={form:'Market Intelligence plan or pack',time:'Within 24 hours of your completed brief',each:['5 competitor profiles in each report','Price evidence, dated and sourced','Review themes: what customers praise and complain about','Up to 10 search themes','Local market context from published figures','One-page summary, data spreadsheet and method note','14 days of follow-up questions by email after each report']};
+    const snap={form:'Pocket Snapshot plan or pack',time:'Within 1 working day of your completed brief',each:['3 competitor profiles in each report','Price comparison across your competitive set','What customers say, from public reviews','5 search themes','30/90-day action plan','One-page summary, data spreadsheet and method note','7 days of follow-up questions by email after each report']};
+    const mir={form:'Market Intelligence plan or pack',time:'Within 1 working day of your completed brief',each:['5 competitor profiles in each report','Price evidence, dated and sourced','Review themes: what customers praise and complain about','Up to 10 search themes','Local market context from published figures','One-page summary, data spreadsheet and method note','14 days of follow-up questions by email after each report']};
     const start={title:'Complete your brief on this page',detail:'The form is open above. '+email};
     [['snapshot',snap,'Pocket Snapshot','£199',{3:'£219',6:'£399',12:'£749'}],['marketintel',mir,'Market Intelligence Report','£599',{3:'£699',6:'£1,299',12:'£2,399'}]].forEach(([k,t,n,plan,packs])=>{
       add(k+'-plan',{form:t.form,name:n+', 3-Month Plan',price:plan,meta:'One payment · one report a month for three months',deliveryTime:t.time,heroSub:'Your first report starts with the short brief below.',includes:t.each,steps:[start,{title:'We prepare report 1',detail:'It is personally reviewed and emailed to you as a PDF.'},{title:'Reports 2 and 3',detail:'They are prepared on the same date in months two and three, from a short update to your brief. We email you for it.'},{title:'The plan ends by itself',detail:'There is no automatic renewal and nothing further is charged.'}]});
