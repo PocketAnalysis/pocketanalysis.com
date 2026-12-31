@@ -481,7 +481,8 @@ body{zoom:var(--pazoom,1)}
     if (!product) {
       document.getElementById('product-card').hidden = true;
       document.getElementById('delivery-time').textContent = 'As stated on your product page';
-      renderSteps([{title:'Open your brief on this page',detail:'Enter your checkout email in the box above and your brief opens here. A copy of the link is also emailed to you.'},{title:'Complete your brief',detail:'Fill in your business details and research focus.'},{title:'Receive your PDF',detail:'Your report is emailed once research and personal review is complete.'}]);
+      document.getElementById('resend-line').hidden = true;
+      renderSteps([{title:'Open your brief from your email',detail:'We’ve emailed a secure link to the address you used at checkout. Check your junk folder too. If it isn’t there, email hello@pocketanalysis.com with your order number and we’ll send it again.'},{title:'Complete your brief',detail:'Fill in your business details and research focus.'},{title:'Receive your PDF',detail:'Your report is emailed once research and personal review is complete.'}]);
       renderIncludes(['Competitor and market research','Action plan','Personally reviewed PDF report']);
       return;
     }
