@@ -52,3 +52,6 @@ footer.pff{background:#081320;border-top:1px solid rgba(255,255,255,.1);padding:
 .offer{border:1px solid #0ABAB5;border-radius:20px;background:#12293f;padding:clamp(28px,4vw,48px);max-width:860px}.pf .offer p{font-size:18px;margin:14px 0 0}
 @media(max-width:620px){.art .tb{min-width:0}}
 #paCookieChoice+section{padding-top:32px}
+.pf a.b.payhip-buy-button{display:inline-flex!important;box-sizing:border-box!important;align-items:center;justify-content:center;min-height:54px!important;height:auto!important;padding:10px 30px!important;border:1.5px solid transparent!important;border-radius:50px!important;font:600 17px/1.2 'DM Sans',sans-serif!important;letter-spacing:normal!important;text-align:center!important;text-shadow:none!important;box-shadow:none!important;background-image:none!important;filter:none!important;text-decoration:none!important}
+.pf .buy a.b.payhip-buy-button,.pf .card a.b.payhip-buy-button{width:100%!important}
+.pf a.b.b2.payhip-buy-button{background:transparent!important;color:#fff!important;border-color:#6b8796!important}.pf a.b.b2.payhip-buy-button:hover{border-color:#5fe0da!important}
