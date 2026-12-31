@@ -36,17 +36,17 @@
     if(value) loadAnalytics();
     else { window['ga-disable-G-X681KVY1SX']=true; location.reload(); }
   }
-  function showChoice() {
+  function showChoice(ev) {
     if(document.getElementById('paCookieChoice')) return;
     const panel=document.createElement('section'); panel.id='paCookieChoice'; panel.setAttribute('aria-label','Optional analytics');
-    panel.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;max-width:430px;z-index:10000;background:#12263b;color:#F1F5F9;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px #0006;font:14px/1.45 system-ui';
-    panel.innerHTML='<p style="margin:0 0 8px">May we count your visit? It shows us which pages help. <a style="color:#35D3CD" href="/privacy.html">Privacy</a></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="yes">Yes, that’s fine</button><button type="button" data-choice="no">No thanks</button></div>';
-    panel.querySelectorAll('button').forEach(button=>{button.style.cssText='padding:9px 16px;min-height:42px;border:1px solid #5f7a8a;border-radius:20px;background:transparent;color:#F1F5F9;font:inherit;cursor:pointer';button.onclick=()=>choose(button.dataset.choice==='yes');});
-    document.body.append(panel);
+    panel.style.cssText='background:#12263b;color:#F1F5F9;border:solid rgba(255,255,255,.14);border-width:1px 0;padding:10px 18px;font:15px/1.4 system-ui;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center';
+    panel.innerHTML='<span>May we count your visit? It shows us which pages help. <a style="color:#35D3CD;text-decoration:underline" href="/privacy.html">Privacy</a></span><span style="display:flex;gap:8px"><button type="button" data-choice="yes">Yes</button><button type="button" data-choice="no">No</button></span>';
+    panel.querySelectorAll('button').forEach(button=>{button.style.cssText='padding:6px 22px;min-height:44px;border:1px solid #7b95a4;border-radius:22px;background:transparent;color:#F1F5F9;font:inherit;cursor:pointer';button.onclick=()=>choose(button.dataset.choice==='yes');});
+    const spot=ev?null:document.querySelector('section.hero,.vhero');if(spot)spot.after(panel);else (document.querySelector('footer')||document.body.lastElementChild).before(panel);if(ev)panel.scrollIntoView({block:'center'});
   }
   function init() {
     let choice=null;try{choice=localStorage.getItem('pa-analytics-choice');}catch{}
-    if(choice===null) showChoice();
+    if(choice===null) showChoice(false);
     loadAnalytics();
     const settings=document.createElement('button');settings.type='button';settings.textContent='Visit counting';settings.style.cssText='margin:12px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;color:#cfe3ea!important;background:transparent;border:1px solid #5f7a8a;border-radius:20px';settings.onclick=showChoice;
     (document.querySelector('footer')||document.body).append(settings);
@@ -64,7 +64,7 @@
     document.addEventListener('click',event=>{
       const el=event.target.closest('a,button');if(!el)return;
       const label=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
-      if(label&&(el.matches('.btn-primary,.btn-ghost,.price-btn,.nav-cta,.choose-card,.sc-buy,.sc-ex,.hero-product-card')||el.closest('.hero-product-card,#paStickyCta')))window.paTrack('cta_click',{cta_label:label});
+      if(label&&(el.matches('.b,.pfc,.btn-primary,.btn-ghost,.price-btn,.nav-cta,.choose-card,.sc-buy,.sc-ex,.hero-product-card')||el.closest('.hero-product-card,#paStickyCta')))window.paTrack('cta_click',{cta_label:label});
     });
     if(typeof window.showPage==='function'){const orig=window.showPage;window.showPage=function(id){try{window.paTrack('view_section',{section:String(id).slice(0,20)});}catch{}return orig.apply(this,arguments);};}
     if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);window.paTrack('section_seen',{section:e.target.id});}}),{threshold:.35});['samples','choose','faq','scope'].forEach(id=>{const n=document.getElementById(id);if(n)io.observe(n);});}
